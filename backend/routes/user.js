@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { getMatches, getReviews, getUser, listUsers, updateProfile } from '../controllers/user.js';
+import { optionalAuth, protect } from '../middleware/auth.js';
+const router = Router();
+router.get('/matches', protect, getMatches);
+router.put('/profile', protect, updateProfile);
+router.get('/:id/reviews', getReviews);
+router.get('/:id', getUser);
+router.get('/', optionalAuth, listUsers);
+export default router;
